@@ -1,0 +1,17 @@
+{
+  "by": "HarnessDesk",
+  "harnessdesk": "0.8.0-beta.1",
+  "needs": [
+    "A Mac with Xcode and git",
+    "An iOS project with a .harnessdesk/release.json that names its project and scheme"
+  ],
+  "asks": {
+    "workspace.read": "To read the project's release settings, its version and build numbers, and its builds log.",
+    "shell": "To run git, xcodebuild and plutil in the project: they check the checkout, archive the build and read the archive back."
+  },
+  "screenshot": {
+    "light": "light.png",
+    "dark": "dark.png",
+    "alt": "A conversation in HarnessDesk. The agent was asked whether a build can be released. The plugin's answer is open: project 2.4.0 (42), last logged build 41, releasable yes."
+  }
+}

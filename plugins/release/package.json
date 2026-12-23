@@ -1,0 +1,10 @@
+{
+  "name": "@harnessdesk/plugin-release",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Check, number and archive an app build for release in HarnessDesk.",
+  "license": "MIT",
+  "main": "./index.js",
+  "files": ["index.js", "lib/", "harnessdesk.plugin.json", "README.md"]
+}

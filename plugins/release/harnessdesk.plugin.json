@@ -1,0 +1,13 @@
+{
+  "id": "release",
+  "name": "Release",
+  "description": "Check, number and archive an app build for release, and write its builds-log row. Stops before anything leaves the machine.",
+  "toolsDescription": "Releasing this project's app: read where its version and build stand, archive a release build, and write the row its builds log keeps. Nothing here uploads or submits.",
+  "version": "0.1.0",
+  "engines": { "harnessdesk": "^1.0" },
+  "main": "./index.js",
+  "permissions": {
+    "workspace": { "read": true },
+    "shell": true
+  }
+}

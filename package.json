@@ -1,0 +1,16 @@
+{
+  "name": "harnessdesk-plugins",
+  "private": true,
+  "type": "module",
+  "description": "HarnessDesk's own plugins, and the index a desk installs them from.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "harnessdesk": "node scripts/harnessdesk.mjs",
+    "index": "node scripts/harnessdesk.mjs && node scripts/plugin-index.mjs write",
+    "index:check": "node scripts/harnessdesk.mjs && node scripts/plugin-index.mjs check",
+    "test": "node scripts/harnessdesk.mjs && node --test \"test/*.test.js\" \"plugins/*/test/*.test.js\""
+  }
+}
