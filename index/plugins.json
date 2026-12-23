@@ -1,0 +1,20 @@
+{
+  "plugins": [
+    {
+      "id": "release",
+      "name": "Release",
+      "description": "Check, number and archive an app build for release, and write its builds-log row. Stops before anything leaves the machine.",
+      "version": "0.1.0",
+      "engines": {
+        "harnessdesk": "^1.0"
+      },
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/HarnessDesk/harnessdesk-plugins.git",
+        "commit": "7abd51d0e517c4c368586bedeb4164c8c2161d0f",
+        "directory": "plugins/release"
+      },
+      "digest": "sha256:0e1ffb96590a35a98131a0d68265a1e753429d851cec71e1d0bfa77b9bf4edc5"
+    }
+  ]
+}

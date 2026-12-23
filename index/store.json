@@ -1,0 +1,53 @@
+{
+  "address": "https://harnessdesk.app/plugins.json",
+  "plugins": [
+    {
+      "id": "release",
+      "name": "Release",
+      "description": "Check, number and archive an app build for release, and write its builds-log row. Stops before anything leaves the machine.",
+      "version": "0.1.0",
+      "engines": {
+        "harnessdesk": "^1.0"
+      },
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/HarnessDesk/harnessdesk-plugins.git",
+        "commit": "7abd51d0e517c4c368586bedeb4164c8c2161d0f",
+        "directory": "plugins/release"
+      },
+      "digest": "sha256:0e1ffb96590a35a98131a0d68265a1e753429d851cec71e1d0bfa77b9bf4edc5",
+      "by": "HarnessDesk",
+      "licence": "MIT",
+      "harnessdesk": "0.8.0-beta.1",
+      "needs": [
+        "A Mac with Xcode and git",
+        "An iOS project with a .harnessdesk/release.json that names its project and scheme"
+      ],
+      "asks": [
+        {
+          "line": "Read files in the open project",
+          "why": "To read the project's release settings, its version and build numbers, and its builds log."
+        },
+        {
+          "line": "Run programs on this machine",
+          "why": "To run git, xcodebuild and plutil in the project: they check the checkout, archive the build and read the archive back."
+        }
+      ],
+      "waitsForYou": [],
+      "proposedApis": [],
+      "screenshot": {
+        "alt": "A conversation in HarnessDesk. The agent was asked whether a build can be released. The plugin's answer is open: project 2.4.0 (42), last logged build 41, releasable yes.",
+        "light": {
+          "file": "release/light.png",
+          "width": 2560,
+          "height": 1600
+        },
+        "dark": {
+          "file": "release/dark.png",
+          "width": 2560,
+          "height": 1600
+        }
+      }
+    }
+  ]
+}
