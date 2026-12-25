@@ -21,7 +21,7 @@ recent() {
   usable "$1" || return 1
   version=$(said "$app" CFBundleShortVersionString)
   case $version in
-    '' | 0.[0-7].* | 0.8.0-beta.[0-3]) old=$version; return 1 ;;
+    '' | 0.[0-7].* | 0.8.0-beta.[0-3]) old=${version:-$old}; return 1 ;;
   esac
 }
 
@@ -29,13 +29,10 @@ find_app() {
   if [ -n "$HARNESSDESK_APP" ]; then usable "$HARNESSDESK_APP"; return; fi
   recent /Applications/HarnessDesk.app && return
   recent "$HOME/Applications/HarnessDesk.app" && return
-  found=$(mdfind "kMDItemCFBundleIdentifier == '$id'" 2>/dev/null)
-  while IFS= read -r candidate; do
-    [ -n "$candidate" ] && recent "$candidate" && return
-  done <<EOF
-$found
-EOF
-  return 1
+  found=$(mdfind "kMDItemCFBundleIdentifier == '$id'" 2>/dev/null | while IFS= read -r candidate; do
+    if recent "$candidate"; then printf '%s\n' "$app"; break; fi
+  done)
+  [ -n "$found" ] && usable "$found"
 }
 
 if ! find_app; then
