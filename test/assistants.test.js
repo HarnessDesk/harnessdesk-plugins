@@ -49,7 +49,7 @@ const scratch = () => mkdtempSync(join(tmpdir(), 'hd assistants '))
 
 test('an older copy in Applications does not hide a newer one elsewhere', mac, () => {
   const home = scratch(); app(join(home, 'System Applications/HarnessDesk.app'), '0.8.0-beta.3')
-  assert.match(start(home).said, /HarnessDesk 0\.8\.0-beta\.3 on this Mac is too old/)
+  assert.match(start(home).said, /0\.8\.0-beta\.4 or later was not found/)
   const far = app(join(home, 'far away/HarnessDesk.app'), '0.8.0-beta.4')
   assert.equal(start(home, { spotlight: [join(home, 'gone.app'), far] }).out, '0.8.0-beta.4 mcp 1')
   app(join(home, 'Applications/HarnessDesk.app'), '0.8.0')

@@ -41,6 +41,6 @@ Always give a full path for `cwd` and `project`.
 
 **When something is refused,** read the message. If it says HarnessDesk is asking the person, tell them, and call again once they say they allowed or added it. If they said no, leave it. Otherwise say what it says and stop. If the person did not allow it, do not try the `harnessdesk` command line instead, or any other way around.
 
-**If a call answers `unexpected field`,** the HarnessDesk that is open is older than this package needs. Ask the person to quit it, open 0.8.0-beta.4 or later, and tell you when it is open.
+**If a call answers `message.params.ask: unexpected field`,** the HarnessDesk that is open is older than this package needs. Ask the person to quit it, open 0.8.0-beta.4 or later, and tell you when it is open.
 
 If there are no HarnessDesk tools, or none called `connect`, the app is missing or too old: this needs HarnessDesk 0.8.0-beta.4 or later. Ask the person to install or update it from https://github.com/HarnessDesk/HarnessDesk/releases, then start a new session. Some clients wait up to 15 minutes before they try a package again that did not start.

@@ -4,7 +4,6 @@
 # HARNESSDESK_APP names another copy of the app, of any version, for a development build.
 id=app.harnessdesk.desktop
 entry=Contents/Resources/app.asar.unpacked/node_modules/@harnessdesk/cli/dist/src/bin.js
-old=
 
 said() { /usr/libexec/PlistBuddy -c "Print $2" "$1/Contents/Info.plist" 2>/dev/null; }
 
@@ -19,9 +18,8 @@ usable() {
 # The first version an assistant can connect to is 0.8.0-beta.4. An older copy is passed over.
 recent() {
   usable "$1" || return 1
-  version=$(said "$app" CFBundleShortVersionString)
-  case $version in
-    '' | 0.[0-7].* | 0.8.0-beta.[0-3]) old=${version:-$old}; return 1 ;;
+  case $(said "$app" CFBundleShortVersionString) in
+    '' | 0.[0-7].* | 0.8.0-beta.[0-3]) return 1 ;;
   esac
 }
 
@@ -36,9 +34,7 @@ find_app() {
 }
 
 if ! find_app; then
-  if [ -n "$old" ]; then echo "HarnessDesk $old on this Mac is too old for this." >&2
-  else echo 'HarnessDesk was not found on this Mac.' >&2; fi
-  echo 'Install 0.8.0-beta.4 or later from https://github.com/HarnessDesk/HarnessDesk/releases, open it once, then try again.' >&2
+  echo 'HarnessDesk 0.8.0-beta.4 or later was not found on this Mac. Get it from https://github.com/HarnessDesk/HarnessDesk/releases, open it once, then try again.' >&2
   exit 127
 fi
 
