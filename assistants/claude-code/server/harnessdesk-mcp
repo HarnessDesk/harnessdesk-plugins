@@ -1,30 +1,50 @@
 #!/bin/sh
 # Starts the MCP server that is inside the HarnessDesk app on this Mac.
 # It holds no key and no permission: HarnessDesk asks the person on the first call.
-# HARNESSDESK_APP names another copy of the app, for a development build.
+# HARNESSDESK_APP names another copy of the app, of any version, for a development build.
 id=app.harnessdesk.desktop
 entry=Contents/Resources/app.asar.unpacked/node_modules/@harnessdesk/cli/dist/src/bin.js
+old=
 
-usable() { [ -x "$1/Contents/MacOS/$(basename "$1" .app)" ] && [ -f "$1/$entry" ]; }
+said() { /usr/libexec/PlistBuddy -c "Print $2" "$1/Contents/Info.plist" 2>/dev/null; }
 
-app=
-if [ -n "$HARNESSDESK_APP" ]; then
-  usable "$HARNESSDESK_APP" && app=$HARNESSDESK_APP
-else
-  for candidate in "/Applications/HarnessDesk.app" "$HOME/Applications/HarnessDesk.app"; do
-    if usable "$candidate"; then app=$candidate; break; fi
-  done
-  if [ -z "$app" ] && command -v mdfind >/dev/null 2>&1; then
-    app=$(mdfind "kMDItemCFBundleIdentifier == '$id'" 2>/dev/null | while IFS= read -r candidate; do
-      if usable "$candidate"; then printf '%s\n' "$candidate"; break; fi
-    done)
-  fi
-fi
-if [ -z "$app" ]; then
-  echo 'HarnessDesk was not found on this Mac. Install 0.8.0-beta.4 or later from https://github.com/HarnessDesk/HarnessDesk/releases, open it once, then try again.' >&2
+# Leaves the app in $app and its program in $program, or fails.
+usable() {
+  app=$(CDPATH= cd -- "$1" 2>/dev/null && pwd -P) || return 1
+  name=$(said "$app" CFBundleExecutable) && [ -n "$name" ] || return 1
+  program=$app/Contents/MacOS/$name
+  [ -f "$program" ] && [ -x "$program" ] && [ -f "$app/$entry" ]
+}
+
+# The first version an assistant can connect to is 0.8.0-beta.4. An older copy is passed over.
+recent() {
+  usable "$1" || return 1
+  version=$(said "$app" CFBundleShortVersionString)
+  case $version in
+    '' | 0.[0-7].* | 0.8.0-beta.[0-3]) old=$version; return 1 ;;
+  esac
+}
+
+find_app() {
+  if [ -n "$HARNESSDESK_APP" ]; then usable "$HARNESSDESK_APP"; return; fi
+  recent /Applications/HarnessDesk.app && return
+  recent "$HOME/Applications/HarnessDesk.app" && return
+  found=$(mdfind "kMDItemCFBundleIdentifier == '$id'" 2>/dev/null)
+  while IFS= read -r candidate; do
+    [ -n "$candidate" ] && recent "$candidate" && return
+  done <<EOF
+$found
+EOF
+  return 1
+}
+
+if ! find_app; then
+  if [ -n "$old" ]; then echo "HarnessDesk $old on this Mac is too old for this." >&2
+  else echo 'HarnessDesk was not found on this Mac.' >&2; fi
+  echo 'Install 0.8.0-beta.4 or later from https://github.com/HarnessDesk/HarnessDesk/releases, open it once, then try again.' >&2
   exit 127
 fi
 
 ELECTRON_RUN_AS_NODE=1
 export ELECTRON_RUN_AS_NODE
-exec "$app/Contents/MacOS/$(basename "$app" .app)" "$app/$entry" mcp "$@"
+exec "$program" "$app/$entry" mcp "$@"
