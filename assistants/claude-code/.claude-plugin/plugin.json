@@ -1,0 +1,18 @@
+{
+  "name": "harnessdesk",
+  "version": "0.1.0",
+  "description": "Open HarnessDesk, give work to your coding agents, follow it and read the result.",
+  "author": {
+    "name": "HarnessDesk",
+    "url": "https://harnessdesk.app"
+  },
+  "homepage": "https://harnessdesk.app",
+  "mcpServers": {
+    "harnessdesk": {
+      "command": "/bin/sh",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/harnessdesk-mcp"
+      ]
+    }
+  }
+}

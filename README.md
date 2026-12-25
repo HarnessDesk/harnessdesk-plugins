@@ -18,6 +18,13 @@ You need HarnessDesk 0.8.0-beta.1 or later.
 3. Agree. HarnessDesk checks that the package it fetched is the one the index
    names, and installs nothing if it is not.
 
+## HarnessDesk for the assistant you already use
+
+[`assistants/`](assistants) is the other way round: packages for Claude Code and
+Codex, so that the assistant you already use can open HarnessDesk, give work to
+your agents and read the result, once you allow it.
+[How to install them](assistants/README.md#install).
+
 ## How these plugins are built
 
 - **Thin.** A plugin owns the order of the steps, the checks between them and

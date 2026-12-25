@@ -1,0 +1,15 @@
+{
+  "name": "harnessdesk",
+  "description": "HarnessDesk for the assistant you already use.",
+  "owner": {
+    "name": "HarnessDesk",
+    "url": "https://harnessdesk.app"
+  },
+  "plugins": [
+    {
+      "name": "harnessdesk",
+      "source": "./assistants/claude-code",
+      "description": "Open HarnessDesk, give work to your coding agents, follow it and read the result."
+    }
+  ]
+}

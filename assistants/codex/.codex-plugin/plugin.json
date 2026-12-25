@@ -1,0 +1,27 @@
+{
+  "name": "harnessdesk",
+  "version": "0.1.0",
+  "description": "Open HarnessDesk, give work to your coding agents, follow it and read the result.",
+  "author": {
+    "name": "HarnessDesk",
+    "url": "https://harnessdesk.app"
+  },
+  "homepage": "https://harnessdesk.app",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "HarnessDesk",
+    "shortDescription": "Give work to your coding agents",
+    "longDescription": "Open HarnessDesk, give work to your coding agents, follow it and read the result.",
+    "developerName": "HarnessDesk",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://harnessdesk.app",
+    "defaultPrompt": [
+      "Open HarnessDesk"
+    ]
+  }
+}
