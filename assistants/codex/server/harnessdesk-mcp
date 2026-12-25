@@ -1,0 +1,30 @@
+#!/bin/sh
+# Starts the MCP server that is inside the HarnessDesk app on this Mac.
+# It holds no key and no permission: HarnessDesk asks the person on the first call.
+# HARNESSDESK_APP names another copy of the app, for a development build.
+id=app.harnessdesk.desktop
+entry=Contents/Resources/app.asar.unpacked/node_modules/@harnessdesk/cli/dist/src/bin.js
+
+usable() { [ -x "$1/Contents/MacOS/$(basename "$1" .app)" ] && [ -f "$1/$entry" ]; }
+
+app=
+if [ -n "$HARNESSDESK_APP" ]; then
+  usable "$HARNESSDESK_APP" && app=$HARNESSDESK_APP
+else
+  for candidate in "/Applications/HarnessDesk.app" "$HOME/Applications/HarnessDesk.app"; do
+    if usable "$candidate"; then app=$candidate; break; fi
+  done
+  if [ -z "$app" ] && command -v mdfind >/dev/null 2>&1; then
+    app=$(mdfind "kMDItemCFBundleIdentifier == '$id'" 2>/dev/null | while IFS= read -r candidate; do
+      if usable "$candidate"; then printf '%s\n' "$candidate"; break; fi
+    done)
+  fi
+fi
+if [ -z "$app" ]; then
+  echo 'HarnessDesk was not found on this Mac. Install 0.8.0-beta.4 or later from https://github.com/HarnessDesk/HarnessDesk/releases, open it once, then try again.' >&2
+  exit 127
+fi
+
+ELECTRON_RUN_AS_NODE=1
+export ELECTRON_RUN_AS_NODE
+exec "$app/Contents/MacOS/$(basename "$app" .app)" "$app/$entry" mcp "$@"
